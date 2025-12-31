@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achat – Mini UC CGI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #4c78f3, #95fcab);
+            color: #fff;
+        }
+
+
+        /* Header */
+            .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* espace entre le texte et le logo */
+        }
+
+        .logo-title img {
+            width: 50px;      /* taille du logo */
+            height: auto;
+            object-fit: contain;
+        }
+
+        header.hero-header {
+            width: 100%;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, #50f52f, #1f4037);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: background 0.3s ease;
+        }
+
+        .hero-header .container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-header .logo h1 {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .hero-header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .hero-header nav ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .hero-header nav ul li a::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #50f52f;
+            transition: width 0.3s;
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+        }
+
+        .hero-header nav ul li a:hover {
+            color: #50f52f;
+        }
+
+        .hero-header nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .hero-header nav ul {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                background: linear-gradient(135deg, #50f52f, #1f4037);
+                height: 100vh;
+                width: 200px;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                gap: 20px;
+                transition: right 0.3s ease;
+            }
+
+            .hero-header nav ul.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* Achat Section */
+        .achat-section {
+            padding: 120px 20px;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .achat-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .achat-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .achat-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .achat-content h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .achat-content p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .price {
+            font-size: 2em;
+            font-weight: 700;
+            margin: 25px 0;
+            color: #50f52f;
+        }
+
+        .actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .actions a button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            background-color: #50f52f;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .actions a button:hover {
+            background-color: #39c127;
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #063b2d;
+        }
+
+        @media (max-width: 768px) {
+            .achat-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="hero-header">
+    <div class="container">
+        <div class="logo-title">
+            <img src="../images/cgi-logo.png" alt="Logo CGI">
+            <h1>Centre Gabonais de l'Innovation</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Accueil</a></li>
+                <li><a href="panier.html">Panier</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="achat-section">
+    <div class="achat-image">
+        <img src="../images/IMG_2748-removebg-preview.png" alt="Mini UC CGI">
+
+    </div>
+
+    <div class="achat-content">
+        <h1>Mini UC CGI</h1>
+        <p>
+            Le <strong>Mini UC CGI</strong> est un ordinateur compact, puissant et élégant,
+            conçu pour répondre aux besoins modernes : travail, multimédia et gaming léger.
+        </p>
+
+        <p>
+            Grâce à son design optimisé et ses composants performants, il offre une expérience
+            fluide tout en occupant un minimum d’espace.
+        </p>
+
+        <div class="price">600 000 XAF</div>
+
+        <div class="actions">
+            <a href="panier.html">
+                <button>Ajouter au panier</button>
+            </a>
+            <a href="contact.html">
+                <button>Besoin d’aide</button>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Mini UC Shop – Tous droits réservés.</p>
+</footer>
+
+</body>
+</html>

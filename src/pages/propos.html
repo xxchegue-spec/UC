@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos – Mini UC Shop</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', sans-serif;
+            background: #f1f7f4;
+            color: #333;
+        }
+
+        /* HEADER */
+        .hero-header {
+            width: 100%;
+            padding: 20px 40px;
+            background: linear-gradient(135deg,#ffffff, #c6d6e7);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .hero-header .container {
+            max-width: 1850px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-header h1 {
+            font-size: 1em;
+            color: #000000;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #0c0c0c;
+            font-weight: 500;
+        }
+
+        /* HERO */
+        .about-hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            background: linear-gradient(to right, #ffffff, #e0fae6);
+            text-align: center;
+            color: #0a0a0a;
+        }
+
+        .about-hero h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .about-hero p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* SECTIONS */
+        .about-section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 80px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .about-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #111111;
+        }
+
+        .about-card p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* VISION */
+        .vision {
+            background: #effcf8;
+            color: #080808;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .vision h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .vision p {
+            max-width: 900px;
+            margin: auto;
+            font-size: 1.2em;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #063b2d;
+            color: #fff;
+        }
+
+        footer a {
+            color: #50f52f;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="hero-header">
+    <div class="container">
+        <h1>Centre Gabonais de l'Innovation</h1>
+        <ul class="nav-links">
+            <li><a href="/">Accueil</a></li>
+            <li><a href="propos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="panier.html">Panier</a></li>
+            
+        </ul>
+    </div>
+</header>
+
+<section class="about-hero">
+    <div>
+        <h2>À propos du Mini UC</h2>
+<section class="mini-uc-origine">
+  <p>
+    Le Mini UC a été conçu et développé au sein du Centre Gabonais de l’Innovation,
+    un environnement dédié à la recherche, à la technologie et à la création de
+    solutions numériques modernes. Né d’une volonté de repousser les limites de
+    l’informatique compacte, il incarne une nouvelle vision du mini PC : puissant,
+    élégant et parfaitement optimisé.
+  </p>
+
+  <p>
+    Pensé par des ingénieurs et des passionnés de technologie, le Mini UC a été
+    créé à partir d’une architecture soigneusement étudiée afin d’offrir un
+    équilibre idéal entre performance, consommation énergétique et compacité.
+    Chaque composant a été sélectionné pour garantir fiabilité, rapidité et
+    longévité, tout en conservant un design moderne et épuré.
+  </p>
+
+  <p>
+    Grâce à cette conception optimisée, le Mini UC gère efficacement les
+    applications les plus exigeantes, du multitâche intensif aux logiciels
+    professionnels. Son faible encombrement en fait une solution idéale pour les
+    espaces de travail réduits, les environnements mobiles ou les installations
+    minimalistes.
+  </p>
+
+  <p>
+    Développé selon des standards internationaux tout en valorisant l’innovation
+    locale, le Mini UC reflète l’excellence technologique gabonaise. Il s’adresse
+    à celles et ceux qui recherchent une solution informatique alliant puissance,
+    style et praticité, sans compromis sur la qualité ni sur l’expérience
+    utilisateur.
+  </p>
+</section>
+
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="about-card">
+        <h3>Notre mission</h3>
+        <p>
+            Concevoir des solutions informatiques compactes et performantes,
+            adaptées aux besoins modernes : travail, création, multimédia et gaming léger.
+            Le Mini UC incarne l’équilibre parfait entre innovation, fiabilité et accessibilité.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <h3>Notre expertise</h3>
+        <p>
+            Issu du Centre Gabonais de l’Innovation, le Mini UC est le fruit d’une réflexion
+            technologique poussée, intégrant des composants de qualité,
+            une optimisation énergétique et un design intelligent.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <h3>Pourquoi Mini UC ?</h3>
+        <p>
+            Parce que l’avenir est au compact. Moins d’encombrement,
+            plus d’efficacité, une consommation maîtrisée
+            et une expérience utilisateur fluide, silencieuse et moderne.
+        </p>
+    </div>
+</section>
+
+<section class="vision">
+    <h2>Notre vision</h2>
+    <p>
+        Nous croyons en une technologie qui s’adapte à l’humain, et non l’inverse.
+        Le Mini UC n’est pas qu’un ordinateur : c’est une nouvelle manière de travailler,
+        de créer et de consommer la technologie, pensée pour l’Afrique et pour le monde.
+    </p>
+</section>
+
+<footer>
+    <p>&copy; 2025 Mini UC Shop — Centre Gabonais de l'Innovation</p>
+    <p><a href="index.html">Retour à l’accueil</a></p>
+</footer>
+
+</body>
+</html>

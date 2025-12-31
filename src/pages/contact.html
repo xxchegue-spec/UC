@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact – Mini UC Shop</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', sans-serif;
+            background: #e7f5e8;
+            color: #333;
+        }
+
+        /* HEADER */
+        .hero-header {
+            width: 100%;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, #ffffff, #c6d6e7);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .hero-header .container {
+            max-width: 1850px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-header h1 {
+            font-size: 1em;
+            color: #111111;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #111111;
+            font-weight: 500;
+        }
+
+        /* CONTACT HERO */
+        .contact-hero {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(to right, #ffffff, #d7f3dd);
+            color: #0c0c0c;
+        }
+
+        .contact-hero h2 {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .contact-hero p {
+            font-size: 1.2em;
+        }
+
+        /* CONTACT CONTENT */
+        .contact-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 80px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info,
+        .contact-form {
+            background: #fff;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3,
+        .contact-form h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #1f4037;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .contact-info strong {
+            color: #1f4037;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border: 1px solid #98bcec;
+            font-size: 1em;
+            outline: none;
+            resize: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #50f52f;
+        }
+
+        .contact-form button {
+            padding: 14px 40px;
+            border-radius: 50px;
+            border: none;
+            background-color: #3686fd;
+            color: #fff;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            background-color: #3bd120;
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #183333;
+            color: #fff;
+        }
+
+        footer a {
+            color: #50f52f;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h2 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="hero-header">
+    <div class="container">
+        <h1>Centre Gabonais de l'Innovation</h1>
+        <ul class="nav-links">
+            <li><a href="/">Accueil</a></li>
+            <li><a href="propos.html">À propos</a></li>
+            <li><a href="panier.html">Panier</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="contact-hero">
+    <h2>Contactez-nous</h2>
+    <p>Une question, un projet ou un partenariat ? Parlons-en.</p>
+</section>
+
+<section class="contact-container">
+
+    <div class="contact-info">
+        <h3>Nos coordonnées</h3>
+        <p>
+            <strong>Centre Gabonais de l'Innovation</strong><br>
+            Libreville, Gabon
+        </p>
+        <p>
+            <strong>Email :</strong> contact@miniuc.ci<br>
+            <strong>Téléphone :</strong> +241 00 00 00 00
+        </p>
+        <p>
+            Horaires : Lundi – Vendredi<br>
+            09h00 – 18h00
+        </p>
+    </div>
+
+    <div class="contact-form">
+        <h3>Envoyer un message</h3>
+        <form>
+            <input type="text" placeholder="Nom complet" required>
+            <input type="email" placeholder="Adresse email" required>
+            <textarea rows="5" placeholder="Votre message" required></textarea>
+            <button type="submit">Envoyer</button>
+        </form>
+    </div>
+
+</section>
+
+<footer>
+    <p>&copy; 2025 Mini UC Shop — Centre Gabonais de l'Innovation</p>
+    <p><a href="index.html">Retour à l’accueil</a></p>
+</footer>
+<script>
+    document.querySelectorAll('button').forEach(button => {
+        if (button.textContent.trim() === 'Acheter') {
+            button.addEventListener('click', () => {
+                window.location.href = 'panier.html';
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

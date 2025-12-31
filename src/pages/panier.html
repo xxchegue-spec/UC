@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier – Mini UC Shop</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', sans-serif;
+            background: #ddfae3;
+            color: #333;
+        }
+
+        /* HEADER */
+        .hero-header {
+            width: 100%;
+            padding: 20px 40px;
+            background: linear-gradient(135deg,#ffffff, #c6d6e7);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .hero-header .container {
+            max-width: 1850px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-header h1 {
+            font-size: 1em;
+            color: #030303;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #080808;
+            font-weight: 500;
+        }
+
+        /* PANIER */
+        .cart-hero {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(to right, #ddfae3, #ddfae3);
+            color: #0c0c0c;
+        }
+
+        .cart-hero h2 {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .cart-hero p {
+            font-size: 1.2em;
+        }
+
+        .cart-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 80px 20px;
+        }
+
+        .cart-empty {
+            background: #ddfae3;
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .cart-empty h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .cart-empty p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .cart-empty a {
+            padding: 15px 40px;
+            border-radius: 50px;
+            background-color: #60a0f5;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cart-empty a:hover {
+            background-color: #39c127;
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #ddfae3;
+            color: #0a0a0a;
+        }
+
+        footer a {
+            color: #50f52f;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .cart-hero h2 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+<script>
+let panier = JSON.parse(localStorage.getItem("panier")) || [];
+
+const panierVide = document.getElementById("panier-vide");
+const panierPlein = document.getElementById("panier-plein");
+const listePanier = document.getElementById("liste-panier");
+const totalPanier = document.getElementById("total-panier");
+
+if (panier.length === 0) {
+    panierVide.style.display = "block";
+    panierPlein.style.display = "none";
+} else {
+    panierVide.style.display = "none";
+    panierPlein.style.display = "block";
+
+    let total = 0;
+
+    panier.forEach(produit => {
+        let totalProduit = produit.prix * produit.quantite;
+        total += totalProduit;
+
+        let tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${produit.nom}</td>
+            <td align="center">${produit.prix} €</td>
+            <td align="center">${produit.quantite}</td>
+            <td align="center">${totalProduit} €</td>
+        `;
+        listePanier.appendChild(tr);
+    });
+
+    totalPanier.textContent = total;
+}
+</script>
+
+<body>
+
+<header class="hero-header">
+    <div class="container">
+        <h1>Centre Gabonais de l'Innovation</h1>
+        <ul class="nav-links">
+            <li><a href="/">Accueil</a></li>
+            <li><a href="propos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="panier.html">Panier</a></li>
+        </ul>
+    </div>
+</header>
+
+<section class="cart-hero">
+    <h2>Votre panier</h2>
+    <p>Retrouvez ici les produits que vous avez sélectionnés</p>
+</section>
+
+<section class="cart-container">
+   <div id="panier-vide" class="cart-empty">
+    <h3>Votre panier est vide</h3>
+    <p>Ajoutez des produits pour commencer votre expérience Mini UC.</p>
+    <a href="/">Retourner à l’accueil</a>
+</div>
+
+<div id="panier-plein" style="display:none;">
+    <table width="100%" cellspacing="0" cellpadding="15">
+        <thead>
+            <tr>
+                <th align="left">Produit</th>
+                <th>Prix</th>
+                <th>Quantité</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="liste-panier"></tbody>
+    </table>
+
+    <h2 style="margin-top:30px;">
+        Total général : <span id="total-panier">0</span> €
+    </h2>
+
+    <a href="paiement.html" style="
+        display:inline-block;
+        margin-top:20px;
+        padding:15px 40px;
+        background:#60a0f5;
+        color:#fff;
+        border-radius:50px;
+        text-decoration:none;
+        font-weight:bold;">
+        Payer
+    </a>
+</div>
+
+    
+</section>
+
+<footer>
+    <p>&copy; 2025 Mini UC Shop — Centre Gabonais de l'Innovation</p>
+    <p><a href="index.html">Retour à l’accueil</a></p>
+</footer>
+
+</body>
+</html>
